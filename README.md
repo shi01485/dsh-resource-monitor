@@ -1,19 +1,31 @@
 # Host resource monitor / 本机资源监控
 
-![DSH plugin](https://img.shields.io/badge/DSH-plugin-4B5563) ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-4B5563) ![Dependencies](https://img.shields.io/badge/dependencies-0-339933)
+![npm](https://img.shields.io/npm/v/dsh-resource-monitor) ![DSH plugin](https://img.shields.io/badge/DSH-plugin-4B5563) ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-4B5563) ![Dependencies](https://img.shields.io/badge/dependencies-0-339933)
 
 在 DSH 顶部居中显示整机 CPU 利用率、物理内存占用和磁盘空间使用率的轻量插件，点击可展开详情面板（60 秒趋势图、全部磁盘容量、DSH Host 进程占用、系统信息、阈值与刷新间隔设置）。一个包同时包含后端采样接口（`host-fetch.js`）和前端显示栏（`client.js`），无外部服务、无子进程、无凭据、不修改应用核心。
 
 ## 安装
 
-1. 克隆或链接本仓库到本地，例如 `E:\plugin-giyhub\dsh-resource-monitor`。
+需要支持 `dsh.bundle.patch` 的 DSH 与 Node.js 20+。
+
+### 从 npm 安装
+
+包名 `dsh-resource-monitor`：
+
+1. 在 DSH desktop profile（`~/.dsh/profiles/desktop/package.json`）的 `dependencies` 中加入 `"dsh-resource-monitor": "^1.1.0"`。
+2. 在同一文件的 `dsh.profile.bundles` 数组中追加 `"dsh-resource-monitor"`。
+3. 在 profile 目录执行 `pnpm install`（或 `npm install`），然后完全重启 DSH。
+
+### 从源码 / 本地目录安装
+
+1. 克隆本仓库或链接到本地目录，例如 `E:\plugin-giyhub\dsh-resource-monitor`。
 2. 在 DSH desktop profile（`~/.dsh/profiles/desktop/package.json`）的 `dependencies` 中加入：
 
 ```jsonc
-"@CYU/dsh-resource-monitor": "link:E:/plugin-giyhub/dsh-resource-monitor"
+"dsh-resource-monitor": "link:E:/plugin-giyhub/dsh-resource-monitor"
 ```
 
-3. 在同一文件的 `dsh.profile.bundles` 数组中追加 `"@CYU/dsh-resource-monitor"`。
+3. 在同一文件的 `dsh.profile.bundles` 数组中追加 `"dsh-resource-monitor"`。
 4. 在 profile 目录执行 `pnpm install`（或使用插件管理器安装），然后完全重启 DSH。
 
 ## 功能与行为
@@ -28,7 +40,7 @@
 - 点击顶栏任意指标或 `▾` 按钮打开详情面板：最近 60 秒 CPU / 内存趋势图（前端环形缓冲 + SVG 迷你折线）、全部磁盘容量、DSH Host 占用、系统信息与设置；点击面板外部或按 Esc 关闭。悬浮或键盘聚焦单个指标仍显示即时提示。
 - 告警阈值默认 ≥ 85% 警告、≥ 95% 严重警告，可在详情面板调整（警告 5–98%，严重 6–100%，严重值始终大于警告值）。刷新间隔与阈值保存在浏览器 localStorage（键 `dsh-resource-monitor:settings:v1`），可一键恢复默认。
 - 折叠图标：点击 `−` 将顶栏折叠为一个小图标（颜色反映当前最严重告警），点击图标恢复；窗口窄于 720 px 时自动只显示图标，点击图标直接打开详情面板，不再完全隐藏。
-- 禁用 `@CYU/dsh-resource-monitor` 即同时隐藏显示栏并停止采样。
+- 禁用 `dsh-resource-monitor` 即同时隐藏显示栏并停止采样。
 
 ## 工作原理
 

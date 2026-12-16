@@ -1,5 +1,5 @@
 window.__ModuleLoader__.load({
-  id: '@CYU/dsh-resource-monitor',
+  id: 'dsh-resource-monitor',
   factory(require) {
     const React = require('react');
     const h = React.createElement;
