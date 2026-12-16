@@ -1,7 +1,7 @@
 import { createSampler } from './metrics.js';
 export const inject = ['connection'];
-export function apply(ctx) {
-  const sampler = createSampler();
+export function apply(ctx, config = {}) {
+  const sampler = createSampler(config && typeof config === 'object' ? config : {});
   ctx.effect(() => ctx.connection.fetch.register({
     path: '/api/local-resource-monitor/read', methods: ['POST'], requestBody: 'buffered',
     async fetch(request) {

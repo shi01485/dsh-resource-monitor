@@ -18,5 +18,15 @@ test('Live sampler coalesces requests and returns real host metrics', async () =
   assert.equal(await sampler.read(),a);
   assert.ok(a.memory.total>0 && a.memory.used>=0 && a.memory.used<=a.memory.total);
   assert.ok(a.disk && a.disk.total>0 && a.disk.used>=0 && a.disk.used<=a.disk.total);
+  assert.ok(Array.isArray(a.disks) && a.disks.length>=1);
+  for(const disk of a.disks){
+    assert.ok(disk.total>0 && disk.used>=0 && disk.used<=disk.total);
+    assert.ok(disk.percent>=0 && disk.percent<=100);
+  }
+  assert.ok(a.disk.percent>=Math.max(...a.disks.map(d=>d.percent)));
+  assert.ok(a.host && Number.isFinite(a.host.rss) && a.host.rss>0);
+  assert.ok(a.host.cpuPercent===null || (a.host.cpuPercent>=0 && a.host.cpuPercent<=100));
+  assert.ok(a.system && a.system.cpuCount>=1 && typeof a.system.cpuModel==='string' && a.system.uptime>0);
+  assert.ok(typeof a.sampledAt==='number' && a.sampledAt>0);
   console.log(JSON.stringify(a));
 });
