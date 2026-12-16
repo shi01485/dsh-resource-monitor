@@ -1,0 +1,1 @@
+{"meta":{"title":"Host resource monitor","description":"Displays host CPU utilization, physical memory usage and system disk space at the top of DSH. Refreshes every 3 seconds while visible; hover or focus for used/total capacity. Disk means space, not I/O activity. Hidden on windows narrower than 720 px. Disable this plugin to remove the bar."}}

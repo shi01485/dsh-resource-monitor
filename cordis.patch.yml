@@ -1,0 +1,4 @@
+- insert:
+    - id: local-resource-monitor
+      name: '@CYU/dsh-resource-monitor'
+      config: {}
